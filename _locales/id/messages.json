@@ -1,0 +1,36 @@
+{
+  "extName": {
+    "message": "ARTi SciPeek — Cek SINTA, Kuartil Scopus & SJR",
+    "description": "Nama ekstensi di Chrome Web Store dan chrome://extensions (maks. 75 karakter)."
+  },
+  "extDescription": {
+    "message": "Cek peringkat SINTA, kuartil Scopus, SJR dan H-index di Google Scholar, Scopus, ScienceDirect. Offline, tanpa data terkumpul.",
+    "description": "Ringkasan singkat (maks. 132 karakter)."
+  },
+  "popupDesc": {
+    "message": "Kuartil, SJR dan H-index jurnal di samping jurnal yang Anda baca, dengan tautan langsung ke Scimago, ditambah akreditasi SINTA (S1–S6) untuk jurnal Indonesia. Sepenuhnya offline — datanya tersimpan di dalam ekstensi, tidak ada yang keluar dari browser Anda."
+  },
+  "legendAria": { "message": "Warna kuartil dan SINTA" },
+  "sintaChipTitle": { "message": "Akreditasi SINTA, S1 (tertinggi) sampai S6" },
+  "labelInline": { "message": "Hasil pencarian · badge di samping nama" },
+  "labelFloating": { "message": "Halaman artikel & jurnal · tab di tepi" },
+  "siteScholar": { "message": "Google Scholar (hasil & profil)" },
+  "siteOjs": { "message": "Jurnal universitas Indonesia (OJS di *.ac.id)" },
+  "ojsLabel": { "message": "jurnal universitas Indonesia (OJS)" },
+  "statusActive": {
+    "message": "Aktif di $SITE$",
+    "placeholders": { "site": { "content": "$1" } }
+  },
+  "statusInactive": { "message": "Tidak aktif di halaman ini" },
+  "popupData": {
+    "message": "Data: Scimago $SCIMAGO$ · SINTA $SINTA$",
+    "description": "Tanggal snapshot data. $SCIMAGO$ adalah tahun, $SINTA$ bulan dan tahun.",
+    "placeholders": {
+      "scimago": { "content": "$1" },
+      "sinta": { "content": "$2" }
+    }
+  },
+  "reportJournal": { "message": "Laporkan jurnal tidak sesuai" },
+  "reportCard": { "message": "Data tidak sesuai? Laporkan jurnal ini" },
+  "visitUs": { "message": "Kunjungi" }
+}

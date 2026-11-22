@@ -109,6 +109,19 @@ body {
   line-height: 1.6;
 }
 
+.sjm-popup__data {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.sjm-popup__report {
+  font-weight: 500 !important;
+  color: #64748b !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
 .sjm-popup__footer {
   margin-top: 10px;
   padding-top: 10px;

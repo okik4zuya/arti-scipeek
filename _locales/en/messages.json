@@ -1,0 +1,36 @@
+{
+  "extName": {
+    "message": "ARTi SciPeek — SINTA, Scopus Quartile & SJR",
+    "description": "Extension name shown in the Chrome Web Store and chrome://extensions (max 75 characters)."
+  },
+  "extDescription": {
+    "message": "SINTA rank, Scopus quartile, SJR and H-index on Google Scholar, Scopus and ScienceDirect. Fully offline, no data collected.",
+    "description": "Short summary (max 132 characters)."
+  },
+  "popupDesc": {
+    "message": "Journal Quartile, SJR and H-index next to the journals you read, with a direct Scimago link, plus the SINTA accreditation (S1–S6) of Indonesian journals. Fully offline — the metrics are bundled with the extension, nothing leaves your browser."
+  },
+  "legendAria": { "message": "Quartile and SINTA colours" },
+  "sintaChipTitle": { "message": "SINTA accreditation, S1 (best) to S6" },
+  "labelInline": { "message": "Search results · inline badge" },
+  "labelFloating": { "message": "Article & journal pages · floating tab" },
+  "siteScholar": { "message": "Google Scholar (results & profiles)" },
+  "siteOjs": { "message": "Indonesian university journals (OJS on *.ac.id)" },
+  "ojsLabel": { "message": "Indonesian university journal (OJS)" },
+  "statusActive": {
+    "message": "Active on $SITE$",
+    "placeholders": { "site": { "content": "$1" } }
+  },
+  "statusInactive": { "message": "Not active on this page" },
+  "popupData": {
+    "message": "Data: Scimago $SCIMAGO$ · SINTA $SINTA$",
+    "description": "Snapshot dates of the bundled data. $SCIMAGO$ is a year, $SINTA$ a month and year.",
+    "placeholders": {
+      "scimago": { "content": "$1" },
+      "sinta": { "content": "$2" }
+    }
+  },
+  "reportJournal": { "message": "Report a journal" },
+  "reportCard": { "message": "Wrong data? Report this journal" },
+  "visitUs": { "message": "Visit Us" }
+}

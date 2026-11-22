@@ -98,7 +98,9 @@ or from the ISSN printed on the page (journal home pages).
 | `content-scopus.js`, `content-sciencedirect.js`, `content-scholar-*.js` | Inline badges for search results and profiles |
 | `content-floating.js` | Floating tab for article and journal pages |
 | `styles.css` | Inline badge styles |
-| `popup.*` | Toolbar popup |
+| `popup.*` | Toolbar popup (shows the data snapshot dates and a "Report a journal" link) |
+| `_locales/` | Texts in English (default) and Bahasa Indonesia: extension name, summary and popup |
+| `assets/data-info.json` | Snapshot year of the Scimago data and month of the SINTA data, shown in the popup |
 | `assets/journals.sqlite` | Trimmed Scimago snapshot (id, title, ISSN, SJR, quartile, H-index) |
 | `assets/sinta.sqlite` | Trimmed SINTA snapshot (ISSN, level S1-S6, Impact, H5-index, citations, Scopus/Garuda flags) |
 | `lib/` | Vendored sql.js |
@@ -106,12 +108,14 @@ or from the ISSN printed on the page (journal home pages).
 ## Updating the data
 
 The bundled snapshot comes from Scimago's yearly export. To refresh it, rebuild
-`assets/journals.sqlite` from the new year's export with the same columns, then reload the extension
-(and bump `version` in `manifest.json` if you publish it).
+`assets/journals.sqlite` from the new year's export with the same columns, update `scimagoYear` in
+`assets/data-info.json`, then reload the extension (and bump `version` in `manifest.json` if you
+publish it).
 
 The SINTA snapshot was collected on 2026-10-25 from the public journal list of
 [SINTA](https://sinta.kemdiktisaintek.go.id) (16,768 accredited journals) and is rebuilt into
-`assets/sinta.sqlite`. SINTA changes with each accreditation period, so the snapshot ages.
+`assets/sinta.sqlite` (set `sintaMonth` in `assets/data-info.json` when you rebuild it). SINTA changes
+with each accreditation period, so the snapshot ages.
 
 ## Adding a publisher
 

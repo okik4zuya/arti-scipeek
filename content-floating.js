@@ -19,7 +19,18 @@
 
   const HOST_ID = "sjm-floating-host";
   const STORE_KEY = "sjm-float";
-  const LANDING_URL = "https://arti.ai.id";
+  // "Powered by ARTi" goes to the ARTi Framework sales page. The utm_* tags are the ones arti.ai.id reads for its own
+  // first-party attribution (lower case, letters, digits and - only); they only name the source and the clicked link.
+  const LANDING_URL = "https://arti.ai.id/framework?utm_source=scipeek&utm_medium=extension&utm_campaign=card";
+
+  // Localised text from _locales; falls back to English if the extension context is gone or the key is missing.
+  function sjmT(key, fallback) {
+    try {
+      return chrome.i18n.getMessage(key) || fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
   // Path patterns (per host suffix) that mark a journal home page. Article pages are detected by
   // meta tags instead and need no entry here.
@@ -393,6 +404,9 @@
       background: #1c1c1e; color: #fff; text-decoration: none; font-weight: 600; font-size: 12px; }
     .link:hover { background: #38383c; }
     .note { color: #6b7280; }
+    .report { display: block; margin-top: 8px; text-align: center; font-size: 11px; color: #6b7280;
+      text-decoration: underline; text-underline-offset: 2px; }
+    .report:hover { color: #1c1c1e; }
     .foot { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px 9px;
       background: #f4f5f7; color: #6b7280; font-size: 11px; font-weight: 500; text-decoration: none; }
     .foot img { width: 14px; height: 14px; border-radius: 4px; display: block; }
@@ -622,6 +636,33 @@
         addLink("SINTA ↗", sjmSintaUrl(sinta), "Open on SINTA");
       }
       body.appendChild(links);
+
+      // "Report a journal": opens a pre-filled GitHub issue only when clicked. It carries the IDs of the
+      // matched rows in the bundled data (Scimago source id, ISSN, SINTA id), never the page address or
+      // anything about the reader; the reporter names the journal and what is wrong.
+      const issns = scimago ? [scimago.issn, scimago.eissn].filter(Boolean) : [];
+      const ids = [
+        scimago ? `Scimago/Scopus source id: ${scimago.sourceid}` : null,
+        issns.length ? `ISSN: ${issns.join(", ")}` : null,
+        sinta ? `SINTA id: ${sinta.sinta_id}` : null,
+      ].filter(Boolean);
+      const reportBody = [
+        "Journal name:",
+        "",
+        ...ids,
+        "",
+        "What looks wrong (quartile, SJR, H-index, SINTA level, wrong journal matched, ...):",
+        "",
+      ].join("\n");
+      const report = el("a", "report", sjmT("reportCard", "Wrong data? Report this journal"));
+      report.href =
+        "https://github.com/okik4zuya/arti-scipeek/issues/new?title=" +
+        encodeURIComponent("Journal data report") +
+        "&body=" +
+        encodeURIComponent(reportBody);
+      report.target = "_blank";
+      report.rel = "noopener noreferrer";
+      body.appendChild(report);
     } else {
       body.appendChild(el("div", "note", "Journal not found in the bundled Scimago or SINTA snapshots."));
     }

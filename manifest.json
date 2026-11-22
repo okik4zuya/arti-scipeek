@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "ARTi SciPeek — Journal Quartile & SJR",
-  "version": "1.0.3",
-  "description": "Journal Quartile, SJR, H-index and SINTA rank on Scopus, Scholar, ScienceDirect and journal pages. Fully offline, no data collected.",
+  "name": "__MSG_extName__",
+  "version": "1.0.4",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "homepage_url": "https://arti.ai.id/scipeek",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",

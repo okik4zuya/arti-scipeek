@@ -3,7 +3,9 @@
 // result rows and extracting {issn, eissn, title} from its own markup, then
 // calls sjmLookupBatch() and sjmBuildBadge() from here to do the rest.
 
-let sjmOffscreenReady = null;
+// `var`, not `let`: on AI chats background.js may inject this file again into a tab that already
+// has it (toggle switched on), and a second top-level `let` would throw before the next files run.
+var sjmOffscreenReady = sjmOffscreenReady || null;
 
 // After the extension is reloaded or updated, content scripts already injected into open tabs are
 // orphaned: `chrome.runtime.id` becomes undefined and sendMessage throws "Extension context

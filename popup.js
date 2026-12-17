@@ -87,11 +87,51 @@ chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
   }
 
   const matched = host && matchHost(host);
-  if (matched) {
+  const chat = host && SJM_CHAT_LABELS[host];
+  if (chat) {
+    // AI chats depend on the optional permission (toggle below).
+    chrome.permissions.contains({ origins: [`*://${host}/*`] }, (on) => {
+      statusEl.textContent = on
+        ? t("statusActive", [chat]) || `Active on ${chat}`
+        : t("statusChatOff", [chat]) || `Off on ${chat}: turn on AI chat badges below`;
+      statusEl.className = `sjm-popup__status ${on ? "is-active" : "is-inactive"}`;
+    });
+  } else if (matched) {
     statusEl.textContent = t("statusActive", [labelFor(host, matched)]) || `Active on ${labelFor(host, matched)}`;
     statusEl.className = "sjm-popup__status is-active";
   } else {
     statusEl.textContent = t("statusInactive") || "Not active on this page";
     statusEl.className = "sjm-popup__status is-inactive";
+  }
+});
+
+// AI chat pages: if content-ris.js found DOIs, offer to open its export panel. No answer (any other
+// page, or a tab opened before the extension loaded) leaves the button hidden.
+chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
+  if (!tab || tab.id == null) return;
+  chrome.tabs.sendMessage(tab.id, { type: "sjm-ris-count" }, (res) => {
+    if (chrome.runtime.lastError || !res || !res.count) return;
+    const btn = document.getElementById("ris-export");
+    btn.textContent = t("risExport", [String(res.count)]) || `Export ${res.count} references (RIS)`;
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      chrome.tabs.sendMessage(tab.id, { type: "sjm-ris-open" }, () => {
+        void chrome.runtime.lastError;
+        window.close();
+      });
+    });
+  });
+});
+
+// AI chat badges: an optional permission, asked for here. background.js registers the content
+// scripts when the permission is added (chrome.permissions.onAdded), so this still works when the
+// permission dialog closes the popup before the promise below settles.
+const chatToggle = document.getElementById("chat-toggle");
+chrome.permissions.contains({ origins: SJM_CHAT_TOP }, (on) => (chatToggle.checked = on));
+chatToggle.addEventListener("change", async () => {
+  if (chatToggle.checked) {
+    chatToggle.checked = await chrome.permissions.request({ origins: SJM_CHAT_ORIGINS }).catch(() => false);
+  } else {
+    await chrome.permissions.remove({ origins: SJM_CHAT_ORIGINS }).catch(() => {});
   }
 });

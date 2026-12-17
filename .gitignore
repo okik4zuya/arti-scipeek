@@ -6,3 +6,5 @@ video-src/
 node_modules/
 video-src/node_modules/
 video-src/music.wav
+
+dev/fixtures/

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Dev harness only: overlay badges (several DOIs in one text node, DOIs in an editor inside a
+     frame, "DOI" link text, a sticky bar covering the scroll area). Serve the extension root
+     (launch config "doi-spike") and open /dev/doi-spike/overlay-test.html. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>overlay test</title>
+<style>
+  body { font: 16px/1.5 Georgia, serif; margin: 0; display: flex; gap: 16px; padding: 16px; }
+  #scroller { width: 560px; height: 420px; overflow: auto; border: 1px solid #ccc; position: relative; }
+  #content { padding: 12px 16px 120px; }
+  pre { background: #f5f5f5; padding: 10px; overflow-x: auto; font: 14px/1.6 monospace; }
+  #sticky { position: sticky; bottom: 0; height: 60px; background: #eef; border-top: 1px solid #99c; }
+  iframe { width: 560px; height: 420px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<div id="scroller">
+  <div id="content">
+    <p id="p-inline">Single DOI inline: https://doi.org/10.1021/am500157u</p>
+    <p id="p-two">Two in one node: see 10.1021/acsaem.1c02896 and 10.1039/C3RA45743E for the early reports on visible light.</p>
+    <p id="p-link">A link with plain text: Nature 1972, 238, 37–38. <a href="https://doi.org/10.1038/238037a0">DOI</a></p>
+    <pre id="code"><code>10.1021/am500157u
+10.1039/C3RA45743E
+10.1021/acsaem.1c02896
+10.1038/238037a0</code></pre>
+    <p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p><p>filler</p>
+  </div>
+  <div id="sticky">sticky composer</div>
+</div>
+<iframe id="doc" srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font:16px/1.5 Georgia,serif;margin:16px}</style></head><body>
+<div id="editor" contenteditable="true">
+<h3>References</h3>
+<ol>
+<li>Fujishima, A.; Honda, K. Nature 1972, 238, 37–38. <a href="https://doi.org/10.1038/238037a0">DOI</a></li>
+<li>Manikandan, M. et al. ACS Appl. Mater. Interfaces 2014, 6, 3790–3793. <a href="https://doi.org/10.1021/am500157u">DOI</a></li>
+<li>Plain text DOI in the editor: 10.1039/C3RA45743E</li>
+<li>No DOI here.</li>
+</ol>
+</div>
+<script src="/dev/doi-spike/shim.js"></script><script src="/lib/sql-wasm.js"></script><script src="/offscreen.js"></script><script src="/doi-resolver.js"></script><script src="/content-common.js"></script><script src="/content-doi.js"></script><script src="/content-ris.js"></script>
+</body></html>'></iframe>
+<script src="/dev/doi-spike/shim.js"></script>
+<script src="/lib/sql-wasm.js"></script>
+<script src="/offscreen.js"></script>
+<script src="/doi-resolver.js"></script>
+<script src="/content-common.js"></script>
+<script src="/content-doi.js"></script>
+<script src="/content-ris.js"></script>
+</body>
+</html>

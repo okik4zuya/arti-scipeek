@@ -88,6 +88,62 @@ body {
   font-weight: 500;
 }
 
+/* AI chat pages: opens the in-page RIS export panel (content-ris.js). */
+.sjm-popup__ris {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #1c1c1e;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sjm-popup__ris:hover {
+  background: #38383c;
+}
+
+.sjm-popup__ris[hidden] {
+  display: none;
+}
+
+/* Optional AI chat badges (permission requested from here, see ai-chat.js). */
+.sjm-popup__chat {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.sjm-popup__chat input {
+  margin: 2px 0 0;
+  flex: none;
+}
+
+.sjm-popup__chat b {
+  display: block;
+  font-weight: 600;
+}
+
+.sjm-popup__chat small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .sjm-popup__sites {
   margin-top: 12px;
 }

@@ -32,5 +32,13 @@
   },
   "reportJournal": { "message": "Report a journal" },
   "reportCard": { "message": "Wrong data? Report this journal" },
-  "visitUs": { "message": "Visit Us" }
+  "visitUs": { "message": "Visit Us" },
+  "risExport": {
+    "message": "Export $COUNT$ references (RIS)",
+    "description": "Popup button on an AI chat page: opens the RIS export panel. $COUNT$ is the number of DOIs found.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "chatToggle": {"message": "Badges next to DOIs on AI chats"},
+  "chatToggleNote": {"message": "ChatGPT, Gemini, Claude and Perplexity. Each DOI is looked up on Crossref (api.crossref.org) to find its journal; nothing else leaves your browser."},
+  "statusChatOff": {"message": "Off on $SITE$: turn on AI chat badges below", "placeholders": {"site": {"content": "$1"}}}
 }

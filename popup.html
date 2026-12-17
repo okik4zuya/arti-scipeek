@@ -29,6 +29,15 @@
   </div>
 
   <div class="sjm-popup__status" id="status"></div>
+  <button type="button" class="sjm-popup__ris" id="ris-export" hidden></button>
+
+  <label class="sjm-popup__chat">
+    <input type="checkbox" id="chat-toggle" />
+    <span>
+      <b data-i18n="chatToggle">Badges next to DOIs on AI chats</b>
+      <small data-i18n="chatToggleNote">ChatGPT, Gemini, Claude and Perplexity. Each DOI is looked up on Crossref (api.crossref.org) to find its journal; nothing else leaves your browser.</small>
+    </span>
+  </label>
 
   <div class="sjm-popup__sites">
     <p class="sjm-popup__label" data-i18n="labelInline">Search results · inline badge</p>
@@ -68,6 +77,7 @@
     </div>
   </footer>
 
+  <script src="ai-chat.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

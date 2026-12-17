@@ -32,5 +32,13 @@
   },
   "reportJournal": { "message": "Laporkan jurnal tidak sesuai" },
   "reportCard": { "message": "Data tidak sesuai? Laporkan jurnal ini" },
-  "visitUs": { "message": "Kunjungi" }
+  "visitUs": { "message": "Kunjungi" },
+  "risExport": {
+    "message": "Ekspor $COUNT$ referensi (RIS)",
+    "description": "Popup button on an AI chat page: opens the RIS export panel. $COUNT$ is the number of DOIs found.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "chatToggle": {"message": "Badge di samping DOI pada AI chat"},
+  "chatToggleNote": {"message": "ChatGPT, Gemini, Claude dan Perplexity. Setiap DOI dicari di Crossref (api.crossref.org) untuk mengetahui jurnalnya; selain itu tidak ada yang keluar dari browser Anda."},
+  "statusChatOff": {"message": "Nonaktif di $SITE$: aktifkan badge AI chat di bawah", "placeholders": {"site": {"content": "$1"}}}
 }
